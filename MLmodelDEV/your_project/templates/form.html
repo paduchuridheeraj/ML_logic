@@ -1,0 +1,152 @@
+<!-- templates/form.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Career Recommendation — Tell Us About You</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Optional: Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(120deg,#f8fafc, #eef2ff); }
+      .card-hero { border-radius: 1rem; box-shadow: 0 10px 30px rgba(20,20,50,0.06); }
+      .skill-label { font-size: .85rem; color:#495057; }
+      .muted-note { font-size:.85rem; color:#6c757d; }
+      .range-value { font-weight:600; color:#0d6efd; }
+    </style>
+  </head>
+  <body>
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-8 mx-auto">
+          <div class="card card-hero p-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="me-3">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#4f46e5"/></svg>
+              </div>
+              <div>
+                <h3 class="mb-0">Career Match — Quick Profile</h3>
+                <div class="muted-note">Enter honest ratings (0–10). We'll recommend careers that best fit your profile.</div>
+              </div>
+            </div>
+
+            <form method="POST" id="profileForm">
+              <div class="row g-3">
+                <!-- Row: basic -->
+                <div class="col-12 col-md-4">
+                  <label class="form-label">CGPA</label>
+                  <input class="form-control form-control-lg" name="cgpa" type="number" step="0.01" min="0" max="10" placeholder="9.07" required>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label">MBTI (optional)</label>
+                  <input class="form-control" name="mbti_type" placeholder="INTJ / ENFP">
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Preferred Focus</label>
+                  <select name="preference" class="form-select">
+                    <option selected>building software</option>
+                    <option>working with data</option>
+                    <option>working with people/users</option>
+                    <option>leading projects</option>
+                    <option>not sure</option>
+                  </select>
+                </div>
+
+                <!-- Skills section -->
+                <div class="col-12 mt-3">
+                  <h5 class="mb-2">Technical & Professional Skills <span class="muted-note">(rate 0–10)</span></h5>
+                </div>
+
+                <!-- two column grid of skills -->
+                <div class="col-12">
+                  <div class="row g-3">
+                    <!-- left column -->
+                    <div class="col-md-6">
+                      <div class="mb-2 skill-label">C++</div>
+                      <input type="number" name="cpp" class="form-control" min="0" max="10" step="0.1" value="8" required>
+
+                      <div class="mt-3 skill-label">Python</div>
+                      <input type="number" name="python_skill" class="form-control" min="0" max="10" step="0.1" value="5" required>
+
+                      <div class="mt-3 skill-label">Data Structures & Algorithms (DSA)</div>
+                      <input type="number" name="dsa" class="form-control" min="0" max="10" step="0.1" value="7" required>
+
+                      <div class="mt-3 skill-label">Machine Learning / Statistics</div>
+                      <input type="number" name="ml_skill" class="form-control" min="0" max="10" step="0.1" value="4">
+
+                      <div class="mt-3 skill-label">SQL / Databases</div>
+                      <input type="number" name="sql_skill" class="form-control" min="0" max="10" step="0.1" value="6">
+                    </div>
+
+                    <!-- right column -->
+                    <div class="col-md-6">
+                      <div class="mb-2 skill-label">Frontend (HTML/CSS/JS)</div>
+                      <input type="number" name="html_skill" class="form-control" min="0" max="10" step="0.1" value="6" required>
+
+                      <div class="mt-3 skill-label">Design & UX (Figma, prototyping)</div>
+                      <input type="number" name="design_skill" class="form-control" min="0" max="10" step="0.1" value="5">
+
+                      <div class="mt-3 skill-label">Cloud / DevOps (Docker, AWS)</div>
+                      <input type="number" name="cloud_skill" class="form-control" min="0" max="10" step="0.1" value="5">
+
+                      <div class="mt-3 skill-label">System Design / Architecture</div>
+                      <input type="number" name="system_design" class="form-control" min="0" max="10" step="0.1" value="6">
+
+                      <div class="mt-3 skill-label">Communication / Leadership</div>
+                      <input type="number" name="communication" class="form-control" min="0" max="10" step="0.1" value="7" required>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interests -->
+                <div class="col-12 mt-3">
+                  <h5 class="mb-2">Interests <span class="muted-note">(0–10)</span></h5>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Research / Analytics</label>
+                  <input class="form-control" name="interest_research" type="number" min="0" max="10" step="0.1" value="5" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Coding / Development</label>
+                  <input class="form-control" name="interest_coding" type="number" min="0" max="10" step="0.1" value="8" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Design / Creativity</label>
+                  <input class="form-control" name="interest_design" type="number" min="0" max="10" step="0.1" value="8" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Management / Leadership</label>
+                  <input class="form-control" name="interest_management" type="number" min="0" max="10" step="0.1" value="8" required>
+                </div>
+
+                <!-- submit -->
+                <div class="col-12 text-end mt-4">
+                  <button class="btn btn-primary btn-lg" type="submit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" class="me-2"><path fill="currentColor" d="M2 12l1.5-1.5L12.5 19l8.5-8.5L22 12 12.5 21.5 2 12z"/></svg>
+                    Get Career Matches
+                  </button>
+                </div>
+
+                <div class="col-12 mt-2">
+                  <div class="alert alert-info small mb-0">
+                    Tip: be honest with ratings. The recommendations are only as good as the input.
+                  </div>
+                </div>
+              </div>
+            </form>
+
+          </div> <!-- card -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
